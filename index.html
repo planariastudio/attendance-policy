@@ -13,7 +13,7 @@
 <title>Attendance &amp; Compensation Policy</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Asta+Sans:wght@600;700;800&family=Public+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap">
 
 <style>
 :root{
@@ -200,6 +200,86 @@ footer{max-width:var(--maxw);color:var(--muted);font-size:13.4px;border-top:1px 
 footer p{max-width:none}
 @media print{.sidenav,.topbar{display:none}.wrap{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* planaria-look:start (master copy: web/planaria-look.css; build-web.sh fails if a guide's copy differs) */
+/* Planaria website look, Dec 2026: Outfit, navy #0F151F, green #3FE600 for focus only.
+   Overrides the older black-and-neon guide styles above it; the layout of each guide is unchanged. */
+:root{
+  --ground:#FFFFFF; --paper:#FFFFFF; --surface:#FFFFFF; --card:#FFFFFF; --surface-2:#F7F7F7; --card-2:#F7F7F7;
+  --ink:#0F151F; --ink-2:#3a414d; --muted:#5d6470; --rule:#D9DCE1; --rule-2:#E9EBEE;
+  --acc:#0F151F; --acc-2:#3a414d; --acc-soft:#E8EDF5; --neon:#3FE600; --ring:#0F151F;
+  --navy:#0F151F; --green:#3FE600;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#080E17; --paper:#080E17; --surface:#0F151F; --card:#0F151F; --surface-2:#131B27; --card-2:#131B27;
+    --ink:#F2F4F7; --ink-2:#c9ced6; --muted:#9aa2ae; --rule:#26303f; --rule-2:#1c2533;
+    --acc:#F2F4F7; --acc-2:#c9ced6; --acc-soft:#1a2536; --neon:#3FE600; --ring:#3FE600;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#080E17; --paper:#080E17; --surface:#0F151F; --card:#0F151F; --surface-2:#131B27; --card-2:#131B27;
+  --ink:#F2F4F7; --ink-2:#c9ced6; --muted:#9aa2ae; --rule:#26303f; --rule-2:#1c2533;
+  --acc:#F2F4F7; --acc-2:#c9ced6; --acc-soft:#1a2536; --neon:#3FE600; --ring:#3FE600;
+}
+
+/* type: Outfit everywhere, a plain monospace only for field names, file names and code */
+body{font-family:"Outfit",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--ground);background-image:none;font-size:17px;line-height:1.6}
+body *:not(code):not(pre):not(.f):not(.mono):not(.mono-dark){font-family:inherit}
+code,pre,.f,.mono,.mono-dark{font-family:ui-monospace,Consolas,Menlo,monospace}
+h1,h2,h3,h4{letter-spacing:-0.01em}
+h1,.cover h1{font-weight:600}
+h2,.part h2,.sec-title{font-weight:600;letter-spacing:-0.01em}
+
+/* links, GOV.UK style: underlined, thicker on hover, green focus */
+a{color:var(--ink);text-decoration-thickness:1px;text-decoration-color:currentColor;text-underline-offset:3px}
+a:hover{background:none;text-decoration-thickness:3px}
+a:focus-visible,.sidenav a:focus-visible{outline:3px solid transparent;background:var(--green);color:#000;box-shadow:0 -2px var(--green),0 4px #000;text-decoration:none;border-radius:0}
+
+/* top bar: the website's navy */
+.topbar{background:var(--navy);backdrop-filter:none;border-bottom:0;--bar-ink:#FFFFFF;--bar-muted:#c3cad4}
+.brand,.brand-mark{color:#FFFFFF}
+.brand{font-weight:600;font-size:15px}
+.aud{color:#dfe4ea;border-color:rgba(255,255,255,.35);font-size:13.5px;letter-spacing:0;text-transform:none}
+
+/* labels: sentence case, no wide spacing, no small capitals */
+.eyebrow,.cover-eyebrow{font-size:17px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--muted)}
+.sidenav .lbl,.track-cap,.board-cap,.toc-label{font-size:15px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--ink)}
+.note .lab,.flag .lab,.the-rule .lab,.doing>.lab,.ss-suggest strong{font-size:15px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--ink)}
+.docmeta dt,.meta-label,.sec-eyebrow,.cycle-end em{font-size:14px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--muted)}
+.part .pnum{font-size:15px;letter-spacing:0;text-transform:none}
+.card-tag,.fullsize{font-size:13.5px;font-weight:500;letter-spacing:0;text-transform:none}
+.outcome .ot{font-size:14.5px}
+th{font-size:14.5px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--ink)}
+
+/* blocks: square insets on light grey, no rounded boxes */
+.note,.flag,.the-rule,.callout,.ss-suggest{border-radius:0;background:var(--surface-2)}
+.tbl-scroll,.tbl,.cheat{border:0;border-top:1px solid var(--rule);border-radius:0;background:transparent}
+th,td{padding-left:0}
+th{border-bottom:1px solid var(--rule)}
+td{border-bottom-color:var(--rule)}
+.qrtable{border-radius:0;border-left:0;border-right:0}
+.docmeta,.figs,.cover-meta,.cycle,.track,.outcome,.toc-item,.card,.ss-img,.ss-caption,pre.tree{border-radius:0}
+.fig b{font-weight:300;font-size:30px;letter-spacing:-0.02em;color:var(--ink)}
+.cycle-track{background:var(--acc)}
+.card{border-left:0;border-right:0;border-bottom:0;background:transparent}
+.card-head{padding-left:0;padding-right:0;border-bottom:0}
+.card-body{padding-left:0;padding-right:0}
+.toc-item{border-width:0 0 1px;background:transparent;padding-left:0}
+.toc-item:hover{border-color:var(--ink);text-decoration:underline}
+
+/* numbers in circles, navy */
+.step-n,.toc-num,.sec-badge{border-radius:50%;background:var(--acc);border-color:var(--acc);color:var(--ground)}
+.ndot{border-radius:50%}
+.sec-num,.cno,.sidenav a .pn{font-weight:600}
+
+/* buttons */
+.dl-btn{border-radius:8px;background:var(--acc);border-color:var(--acc);color:var(--ground);font-weight:500}
+.dl-btn:hover{background:var(--ink-2);border-color:var(--ink-2);color:var(--ground)}
+.st{font-weight:700;letter-spacing:.02em;border-radius:3px}
+
+.sidenav a{border-radius:0}
+.sidenav a:hover{background:var(--surface-2);text-decoration:underline}
+/* planaria-look:end */
 </style>
 
 <div class="topbar">
@@ -911,9 +991,9 @@ footer p{max-width:none}
     var a = document.createElement('a');
     a.href = l.href;
     a.textContent = l.label;
-    a.style.cssText = 'color:var(--muted);text-decoration:none;white-space:nowrap';
-    a.onmouseover = function () { a.style.color = 'var(--ink)'; };
-    a.onmouseout  = function () { a.style.color = 'var(--muted)'; };
+    a.style.cssText = 'color:var(--bar-muted,var(--muted));text-decoration:none;white-space:nowrap';
+    a.onmouseover = function () { a.style.color = 'var(--bar-ink,var(--ink))'; };
+    a.onmouseout  = function () { a.style.color = 'var(--bar-muted,var(--muted))'; };
     wrap.appendChild(a);
   });
   if (chip) bar.insertBefore(wrap, chip); else bar.appendChild(wrap);
