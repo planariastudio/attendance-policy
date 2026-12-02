@@ -208,18 +208,21 @@ footer p{max-width:none}
   --ink:#0F151F; --ink-2:#3a414d; --muted:#5d6470; --rule:#D9DCE1; --rule-2:#E9EBEE;
   --acc:#0F151F; --acc-2:#3a414d; --acc-soft:#E8EDF5; --neon:#3FE600; --ring:#0F151F;
   --navy:#0F151F; --green:#3FE600;
+  color-scheme:light;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --ground:#080E17; --paper:#080E17; --surface:#0F151F; --card:#0F151F; --surface-2:#131B27; --card-2:#131B27;
     --ink:#F2F4F7; --ink-2:#c9ced6; --muted:#9aa2ae; --rule:#26303f; --rule-2:#1c2533;
     --acc:#F2F4F7; --acc-2:#c9ced6; --acc-soft:#1a2536; --neon:#3FE600; --ring:#3FE600;
+    color-scheme:dark; /* dark scrollbars and form controls, so no white bars on the dark page */
   }
 }
 :root[data-theme="dark"]{
   --ground:#080E17; --paper:#080E17; --surface:#0F151F; --card:#0F151F; --surface-2:#131B27; --card-2:#131B27;
   --ink:#F2F4F7; --ink-2:#c9ced6; --muted:#9aa2ae; --rule:#26303f; --rule-2:#1c2533;
   --acc:#F2F4F7; --acc-2:#c9ced6; --acc-soft:#1a2536; --neon:#3FE600; --ring:#3FE600;
+  color-scheme:dark;
 }
 
 /* type: Outfit everywhere, a plain monospace only for field names, file names and code */
